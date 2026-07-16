@@ -1,6 +1,6 @@
 /* =========================================================================
    SHOPVERSE — E-COMMERCE STOREFRONT STYLESHEET
-   Same visual language as the portfolio: dark theme, blue accent, glass cards
+   Same visual language as the portfolio: dark theme, red accent, glass cards
    ========================================================================= */
 
 :root {
@@ -8,11 +8,11 @@
   --bg-elevated: #121212;
   --text: #ffffff;
   --text-muted: #a3a3a3;
-  --accent: #3b82f6;
-  --accent-soft: rgba(59, 130, 246, 0.15);
+  --accent: #DC2626;
+  --accent-soft: rgba(220, 38, 38, 0.15);
   --glass-bg: rgba(255, 255, 255, 0.04);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --danger: #ef4444;
+  --danger: #f97316;
   --success: #22c55e;
   --radius: 14px;
   --font: 'Poppins', sans-serif;
@@ -72,10 +72,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
 }
 .btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4); }
 .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
 .btn-outline { border: 1px solid var(--glass-border); background: var(--glass-bg); color: var(--text); }
-.btn-outline:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(59, 130, 246, 0.2); }
+.btn-outline:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(220, 38, 38, 0.2); }
 .btn-danger { background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.3); }
 .btn-danger:hover { background: rgba(239, 68, 68, 0.25); }
 .btn-sm { padding: 8px 14px; font-size: 0.8rem; }
@@ -207,8 +207,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .product-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(59, 130, 246, 0.4);
-  box-shadow: 0 10px 32px rgba(59, 130, 246, 0.15);
+  border-color: rgba(220, 38, 38, 0.4);
+  box-shadow: 0 10px 32px rgba(220, 38, 38, 0.15);
 }
 .product-thumb {
   height: 160px;
@@ -216,7 +216,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   align-items: center;
   justify-content: center;
   font-size: 3.5rem;
-  background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.02));
+  background: linear-gradient(135deg, rgba(220,38,38,0.2), rgba(220,38,38,0.02));
   border-bottom: 1px solid var(--glass-border);
 }
 .product-body {
@@ -278,7 +278,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   width: 64px;
   height: 64px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(59,130,246,0.02));
+  background: linear-gradient(135deg, rgba(220,38,38,0.2), rgba(220,38,38,0.02));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -388,7 +388,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--accent-soft);
-  color: #93c5fd;
+  color: #fca5a5;
   letter-spacing: 0.5px;
 }
 .order-item-row {
