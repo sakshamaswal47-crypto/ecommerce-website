@@ -32,8 +32,9 @@ app.get('/api/health', (req, res) => {
 });
 
 // ---------------------------- Serve Frontend ----------------------------
-// Serves the static frontend files so the whole app can run from one server.
 const frontendPath = path.join(__dirname, '..', 'frontend');
+console.log('Looking for frontend at:', frontendPath);
+console.log('Frontend folder exists:', require('fs').existsSync(frontendPath));
 app.use(express.static(frontendPath));
 
 // Fallback: any non-API route serves index.html (useful for direct page loads)
