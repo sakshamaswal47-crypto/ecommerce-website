@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders — ShopVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/aesthetic.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Shop<span class="accent">Verse</span></a>
+      <nav class="nav-actions">
+        <span id="nav-user-greeting" class="nav-link" style="display:none;"></span>
+        <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+        <a href="cart.html" class="cart-link">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+        <a href="index.html" class="nav-link">← Continue Shopping</a>
+        <button id="nav-logout-btn" class="btn btn-outline btn-sm" style="display:none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="store-hero" style="text-align:left; padding-bottom:0;">
+      <h1>My <span class="accent">Orders</span></h1>
+    </section>
+
+    <div class="orders-list" id="orders-list">
+      <div class="loading-spinner">Loading your orders...</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> ShopVerse. Demo store built for portfolio purposes.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/aesthetic.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>

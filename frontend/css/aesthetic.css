@@ -1,0 +1,203 @@
+/* =========================================================================
+   SHOPVERSE — AESTHETIC ENHANCEMENTS
+   Load this AFTER style.css. It layers on top — nothing here replaces your
+   existing styles, it only refines depth, motion, and hierarchy.
+   ========================================================================= */
+
+/* ---------------------------------------------------------------------
+   1. AMBIENT BACKGROUND GLOW
+   A soft, fixed radial glow behind everything — gives the flat black
+   background some depth without being a distracting animation.
+--------------------------------------------------------------------- */
+body {
+  position: relative;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.10), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.05), transparent 50%);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------------
+   2. REFINED GLASS CARDS
+   Adds a subtle inner highlight (like light catching glass) and a
+   slightly richer shadow on hover, instead of a flat border-color swap.
+--------------------------------------------------------------------- */
+.glass-card {
+  position: relative;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+}
+.glass-card:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 16px 40px -12px rgba(59, 130, 246, 0.25),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------------------------------
+   3. PRODUCT CARD — CURSOR SPOTLIGHT
+   A soft light that follows the mouse across the card, giving the glass
+   a "real material" feel. The --mx/--my variables are set by script.js
+   (see aesthetic.js) on mousemove.
+--------------------------------------------------------------------- */
+.product-card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  isolation: isolate;
+}
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(59, 130, 246, 0.14),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.product-card:hover::after {
+  opacity: 1;
+}
+.product-card:hover {
+  transform: translateY(-8px) scale(1.015);
+}
+
+/* Product thumbnail — subtle zoom on hover for a livelier feel */
+.product-thumb {
+  overflow: hidden;
+}
+.product-thumb span {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+}
+.product-card:hover .product-thumb span {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+/* ---------------------------------------------------------------------
+   4. TYPOGRAPHY POLISH
+   Tighter tracking on headings, softer color on muted text, and a
+   gradient treatment for the hero headline to match the portfolio site.
+--------------------------------------------------------------------- */
+.store-hero h1 {
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #ffffff 0%, #d4d4d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.store-hero h1 .accent {
+  -webkit-text-fill-color: var(--accent);
+  background: none;
+}
+.logo {
+  letter-spacing: -0.01em;
+}
+h1, h2, h3 {
+  letter-spacing: -0.01em;
+}
+
+/* ---------------------------------------------------------------------
+   5. BUTTON POLISH
+   Adds a soft shine sweep on hover for the primary CTA — a small,
+   deliberate flourish rather than scattered effects everywhere.
+--------------------------------------------------------------------- */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.btn-primary:hover::before {
+  left: 125%;
+}
+
+/* ---------------------------------------------------------------------
+   6. NAVBAR — SCROLLED STATE
+   Navbar gains a touch more presence once the page is scrolled, so it
+   reads as "lifted" above the content instead of static the whole time.
+--------------------------------------------------------------------- */
+.navbar {
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+.navbar.scrolled {
+  background: rgba(11, 11, 11, 0.92);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------------------------------------------------------------------
+   7. CATEGORY PILLS — active state glow
+--------------------------------------------------------------------- */
+.category-pill.active {
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+}
+
+/* ---------------------------------------------------------------------
+   8. STAGGERED FADE-IN ON LOAD
+   Product cards gently rise into place instead of popping in instantly.
+   Combined with aesthetic.js, which adds .in-view when cards are ready.
+--------------------------------------------------------------------- */
+.product-card {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.product-card:nth-child(1) { animation-delay: 0.03s; }
+.product-card:nth-child(2) { animation-delay: 0.08s; }
+.product-card:nth-child(3) { animation-delay: 0.13s; }
+.product-card:nth-child(4) { animation-delay: 0.18s; }
+.product-card:nth-child(5) { animation-delay: 0.23s; }
+.product-card:nth-child(6) { animation-delay: 0.28s; }
+.product-card:nth-child(n+7) { animation-delay: 0.32s; }
+
+@keyframes cardRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-card { animation: none; opacity: 1; transform: none; }
+  .btn-primary::before { display: none; }
+  .product-thumb span { transition: none; }
+}
+
+/* ---------------------------------------------------------------------
+   9. SCROLLBAR POLISH (WebKit browsers)
+--------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}

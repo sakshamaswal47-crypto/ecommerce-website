@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Cart — ShopVerse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/aesthetic.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Shop<span class="accent">Verse</span></a>
+      <nav class="nav-actions">
+        <span id="nav-user-greeting" class="nav-link" style="display:none;"></span>
+        <a href="login.html" id="nav-login-link" class="nav-link">Login</a>
+        <a href="orders.html" class="nav-link">My Orders</a>
+        <a href="index.html" class="nav-link">← Continue Shopping</a>
+        <button id="nav-logout-btn" class="btn btn-outline btn-sm" style="display:none;">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="store-hero" style="text-align:left; padding-bottom:0;">
+      <h1>Your <span class="accent">Cart</span></h1>
+    </section>
+
+    <div class="cart-layout" id="cart-layout">
+      <div class="cart-items" id="cart-items">
+        <div class="loading-spinner">Loading your cart...</div>
+      </div>
+
+      <aside class="order-summary glass-card">
+        <h2>Order Summary</h2>
+        <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+        <div class="summary-total"><span>Total</span><span id="summary-total">$0.00</span></div>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required />
+          </div>
+          <div class="form-group">
+            <label for="addressLine">Address</label>
+            <input type="text" id="addressLine" required />
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" required />
+          </div>
+          <div class="form-group">
+            <label for="postalCode">Postal Code</label>
+            <input type="text" id="postalCode" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" id="checkout-btn">Place Order</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> ShopVerse. Demo store built for portfolio purposes.</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/aesthetic.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
